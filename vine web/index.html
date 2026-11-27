@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vine Family 🌿 | Home</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar" id="navbar">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand">
+        <img src="logo.png" alt="The Vine Family" />
+        Vine Family
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="nav-links" id="navMenu">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="family.html" class="nav-link">Family</a>
+          <a href="values.html" class="nav-link">Values</a>
+          <a href="activities.html" class="nav-link">Activities</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="testimonies.html" class="nav-link">Testimonies</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <div class="glow-orb" style="width:500px;height:500px;background:rgba(124,58,237,0.1);top:-100px;right:-100px;"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:rgba(5,150,105,0.06);bottom:-80px;left:-80px;animation-delay:4s;"></div>
+
+  <section id="hero" style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 60px;">
+    <div class="container" style="max-width:900px;">
+      <img src="logo.png" alt="The Vine Family" style="height:110px;width:110px;border-radius:50%;object-fit:cover;margin:0 auto 20px;box-shadow:0 0 50px rgba(124,58,237,0.3);animation:pulse-glow 3s ease-in-out infinite;border:3px solid rgba(124,58,237,0.3);" />
+      <style>
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 30px rgba(124,58,237,0.3);transform:scale(1)} 50%{box-shadow:0 0 60px rgba(124,58,237,0.5);transform:scale(1.05)} }
+      </style>
+      <h1 class="page-title" style="font-size:clamp(3rem,8vw,5.5rem);">THE VINE FAMILY 🌿</h1>
+      <p style="font-size:clamp(1.1rem,2.5vw,1.5rem);color:rgba(255,255,255,0.65);font-weight:300;margin-bottom:8px;letter-spacing:1px;">
+        <em>"Rooted in Christ. Growing Together. Bearing Fruit."</em>
+      </p>
+      <div style="margin:24px auto 36px;max-width:620px;background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 24px;">
+        <p style="font-style:italic;font-size:1.05rem;color:rgba(255,255,255,0.8);">"I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit…"</p>
+        <p style="font-weight:600;color:#C084FC;margin-top:6px;font-size:0.95rem;">— John 15:5 ✨</p>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-primary"><i class="fas fa-hands-praying"></i> Join Fellowship</a>
+        <a href="about.html" class="btn-outline"><i class="fas fa-book-open"></i> Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="padding-bottom:30px;">
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-style:italic;font-size:0.85rem;margin-bottom:10px;">"I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit." — John 15:5</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+        <span style="color:#C084FC;font-weight:600;font-size:0.85rem;">#RootedInChrist #FruitfulInLife</span>
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:0.8rem;">© 2026 The Vine Family — All Rights Reserved. Designed with 💚 &amp; 🙏 by Silvester Ochieng Opondo</p>
+      <p style="text-align:center;color:rgba(255,255,255,0.18);font-size:0.7rem;margin-top:4px;">+254 116 773 009 | silvesteropondo6@gmail.com</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <div id="lightbox"><span id="lightbox-close">&times;</span><img id="lightbox-img" src="" alt="Preview" /></div>
+  <script src="script.js"></script>
+</body>
+</html>

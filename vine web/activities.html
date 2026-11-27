@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vine Family 🌿 | Activities</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <nav class="navbar" id="navbar">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand"><img src="logo.png" alt="The Vine Family" />Vine Family</a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="nav-links" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="family.html" class="nav-link">Family</a>
+          <a href="values.html" class="nav-link">Values</a>
+          <a href="activities.html" class="nav-link active">Activities</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="testimonies.html" class="nav-link">Testimonies</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <section id="activities" style="padding-top:120px;">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;">Our Activities 📅</h2>
+      <div class="section-divider"></div>
+      <p class="page-subtitle">Gathering together to grow, serve, and glorify God in everything we do.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+        <div class="activity-card"><div class="activity-icon">📖</div><div><h3 style="font-weight:700;color:#fff;">Weekly Bible Study</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Diving deep into God's Word together, applying truth to our daily lives.</p></div></div>
+        <div class="activity-card"><div class="activity-icon">🙏</div><div><h3 style="font-weight:700;color:#fff;">Prayer Meetings</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Interceding for one another, the university, and the nation.</p></div></div>
+        <div class="activity-card"><div class="activity-icon">🎶</div><div><h3 style="font-weight:700;color:#fff;">Worship Sessions</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Lifting our voices in praise and worship, ushering in God's presence.</p></div></div>
+        <div class="activity-card"><div class="activity-icon">🌍</div><div><h3 style="font-weight:700;color:#fff;">Outreach Programs</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Sharing Christ's love through community outreach and evangelism.</p></div></div>
+        <div class="activity-card"><div class="activity-icon">🌱</div><div><h3 style="font-weight:700;color:#fff;">Mentorship Sessions</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Guiding and encouraging one another in spiritual and academic growth.</p></div></div>
+        <div class="activity-card"><div class="activity-icon">☕</div><div><h3 style="font-weight:700;color:#fff;">Fellowship Hangouts</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Building friendships and sharing joyful moments in a loving community.</p></div></div>
+        <div class="activity-card" style="grid-column:span 2;" class="max-md:col-span-1"><div class="activity-icon">❤️</div><div><h3 style="font-weight:700;color:#fff;">Community Service</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Serving the university and local community with compassion and humility.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="padding-bottom:30px;">
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-style:italic;font-size:0.85rem;margin-bottom:10px;">"I am the vine; you are the branches." — John 15:5</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+        <span style="color:#C084FC;font-weight:600;font-size:0.85rem;">#RootedInChrist #FruitfulInLife</span>
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:0.8rem;">© 2026 The Vine Family — All Rights Reserved.</p>
+      <p style="text-align:center;color:rgba(255,255,255,0.18);font-size:0.7rem;margin-top:4px;">+254 116 773 009 | silvesteropondo6@gmail.com</p>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>

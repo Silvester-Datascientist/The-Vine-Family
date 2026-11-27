@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vine Family 🌿 | Admin Dashboard</title>
+  <link rel="icon" type="image/png" href="../img/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    .sidebar { position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: rgba(13,5,21,0.95); backdrop-filter: blur(20px); border-right: 1px solid rgba(124,58,237,0.1); z-index: 1000; overflow-y: auto; transition: all 0.3s; }
+    .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: rgba(255,255,255,0.5); text-decoration: none; transition: all 0.3s; border-left: 3px solid transparent; font-size: 0.9rem; }
+    .sidebar-link:hover, .sidebar-link.active { color: #C084FC; background: rgba(124,58,237,0.08); border-left-color: #C084FC; }
+    .main-content { margin-left: 240px; min-height: 100vh; padding: 80px 24px 24px; }
+    .stat-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; transition: all 0.3s; }
+    .stat-card:hover { transform: translateY(-4px); border-color: rgba(124,58,237,0.2); }
+    .admin-table { width: 100%; border-collapse: collapse; }
+    .admin-table th { text-align: left; padding: 12px 16px; color: rgba(255,255,255,0.5); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .admin-table td { padding: 12px 16px; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.9rem; }
+    .admin-table tr:hover td { background: rgba(124,58,237,0.03); }
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .badge-success { background: rgba(5,150,105,0.15); color: #34D399; }
+    .badge-warning { background: rgba(251,191,36,0.15); color: #FBBF24; }
+    .badge-danger { background: rgba(239,68,68,0.15); color: #EF4444; }
+    .badge-info { background: rgba(124,58,237,0.15); color: #C084FC; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    #loginPage { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    #loginPage.hidden { display: none; }
+    #dashboardMain.hidden { display: none; }
+    .admin-btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.3s; color:#fff; }
+    .admin-btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    @media (max-width: 768px) { .sidebar { width: 60px; } .sidebar-link span { display: none; } .main-content { margin-left: 60px; } }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-content { background: linear-gradient(135deg, #150825, #1a0a2e); border: 1px solid rgba(124,58,237,0.2); border-radius: 20px; padding: 32px; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage">
+    <div class="modal-content" style="max-width:400px;text-align:center;">
+      <img src="../img/logo.png" alt="The Vine Family" style="height:70px;width:70px;border-radius:50%;object-fit:cover;margin:0 auto 16px;" />
+      <h2 style="font-family:Georgia,serif;font-size:1.5rem;color:#C084FC;margin-bottom:4px;">Admin Login</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.9rem;margin-bottom:24px;">The Vine Family 🌿 Dashboard</p>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;text-align:left;">
+        <div>
+          <label style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:4px;display:block;">Email</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="admin@vinefamily.org" required />
+        </div>
+        <div>
+          <label style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:4px;display:block;">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary" style="justify-content:center;width:100%;"><i class="fas fa-lock"></i> Login</button>
+        <p id="loginError" style="color:#EF4444;font-size:0.85rem;display:none;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Main -->
+  <div id="dashboardMain" class="hidden">
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div style="padding:20px;text-align:center;border-bottom:1px solid rgba(124,58,237,0.1);margin-bottom:12px;">
+        <img src="../img/logo.png" alt="The Vine Family" style="height:45px;width:45px;border-radius:50%;object-fit:cover;margin:0 auto 8px;" />
+        <h3 style="font-family:Georgia,serif;font-size:1rem;color:#C084FC;">Vine Family</h3>
+      </div>
+      <a href="#" class="sidebar-link active" data-page="overview"><i class="fas fa-chart-pie"></i> <span>Overview</span></a>
+      <a href="#" class="sidebar-link" data-page="members"><i class="fas fa-users"></i> <span>Members</span></a>
+      <a href="#" class="sidebar-link" data-page="gallery"><i class="fas fa-images"></i> <span>Gallery</span></a>
+      <a href="#" class="sidebar-link" data-page="messages"><i class="fas fa-envelope"></i> <span>Messages</span></a>
+      <a href="#" class="sidebar-link" data-page="testimonies"><i class="fas fa-quote-right"></i> <span>Testimonies</span></a>
+      <a href="#" class="sidebar-link" data-page="events"><i class="fas fa-calendar"></i> <span>Events</span></a>
+      <a href="#" class="sidebar-link" data-page="prayer"><i class="fas fa-hands-praying"></i> <span>Prayer Requests</span></a>
+      <a href="#" class="sidebar-link" data-page="devotions"><i class="fas fa-book-bible"></i> <span>Devotions</span></a>
+      <a href="#" class="sidebar-link" data-page="settings"><i class="fas fa-cog"></i> <span>Settings</span></a>
+      <div style="border-top:1px solid rgba(124,58,237,0.1);margin-top:12px;padding:12px 20px;">
+        <a href="#" id="logoutBtn" style="color:#EF4444;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:0.9rem;"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+        <h1 id="pageTitle" style="font-family:Georgia,serif;font-size:1.5rem;color:#fff;">Dashboard Overview</h1>
+        <span style="color:rgba(255,255,255,0.3);font-size:0.85rem;" id="adminName">Admin</span>
+      </div>
+
+      <!-- Overview -->
+      <div class="page-section active" id="page-overview">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px;" id="statsGrid">
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Members</div><div style="font-size:2rem;font-weight:700;color:#C084FC;" id="statMembers">-</div></div>
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Events</div><div style="font-size:2rem;font-weight:700;color:#34D399;" id="statEvents">-</div></div>
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Testimonies</div><div style="font-size:2rem;font-weight:700;color:#FBBF24;" id="statTestimonies">-</div></div>
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Messages</div><div style="font-size:2rem;font-weight:700;color:#60A5FA;" id="statMessages">-</div></div>
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Unread</div><div style="font-size:2rem;font-weight:700;color:#EF4444;" id="statUnread">-</div></div>
+          <div class="stat-card"><div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Prayer Requests</div><div style="font-size:2rem;font-weight:700;color:#C084FC;" id="statPrayers">-</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="max-md:grid-cols-1">
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-weight:600;color:#C084FC;margin-bottom:12px;">Recent Messages</h3>
+            <div id="recentMessages"><p style="color:rgba(255,255,255,0.3);font-size:0.9rem;">Loading...</p></div>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-weight:600;color:#C084FC;margin-bottom:12px;">Upcoming Events</h3>
+            <div id="upcomingEvents"><p style="color:rgba(255,255,255,0.3);font-size:0.9rem;">Loading...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="page-section" id="page-members">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h3 style="color:#fff;font-size:1.1rem;font-weight:600;">Manage Members</h3>
+          <button class="btn-primary admin-btn-sm" onclick="openMemberModal()"><i class="fas fa-plus"></i> Add Member</button>
+        </div>
+        <div class="glass-card" style="padding:0;overflow-x:auto;">
+          <table class="admin-table" id="membersTable">
+            <thead><tr><th>Photo</th><th>Name</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody id="membersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="page-section" id="page-gallery">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h3 style="color:#fff;font-size:1.1rem;font-weight:600;">Manage Gallery</h3>
+          <button class="btn-primary admin-btn-sm" onclick="openGalleryModal()"><i class="fas fa-plus"></i> Upload Image</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;" id="galleryAdminGrid"></div>
+      </div>
+
+      <!-- Messages -->
+      <div class="page-section" id="page-messages">
+        <h3 style="color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:20px;">Messages</h3>
+        <div class="glass-card" style="padding:0;overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="messagesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Testimonies -->
+      <div class="page-section" id="page-testimonies">
+        <h3 style="color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:20px;">Testimonies</h3>
+        <div class="glass-card" style="padding:0;overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Testimony</th><th>Status</th><th>Likes</th><th>Actions</th></tr></thead>
+            <tbody id="testimoniesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="page-section" id="page-events">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h3 style="color:#fff;font-size:1.1rem;font-weight:600;">Events</h3>
+          <button class="btn-primary admin-btn-sm" onclick="openEventModal()"><i class="fas fa-plus"></i> Add Event</button>
+        </div>
+        <div class="glass-card" style="padding:0;overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Date</th><th>Location</th><th>Attendees</th><th>Actions</th></tr></thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Prayer Requests -->
+      <div class="page-section" id="page-prayer">
+        <h3 style="color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:20px;">Prayer Requests</h3>
+        <div class="glass-card" style="padding:0;overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Request</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="prayersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Devotions -->
+      <div class="page-section" id="page-devotions">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h3 style="color:#fff;font-size:1.1rem;font-weight:600;">Devotions</h3>
+          <button class="btn-primary admin-btn-sm" onclick="openDevotionModal()"><i class="fas fa-plus"></i> Add Devotion</button>
+        </div>
+        <div class="glass-card" style="padding:20px;" id="devotionsList"><p style="color:rgba(255,255,255,0.3);">Loading...</p></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="page-section" id="page-settings">
+        <h3 style="color:#fff;font-size:1.1rem;font-weight:600;margin-bottom:20px;">Site Settings</h3>
+        <div class="glass-card" style="padding:28px;max-width:600px;">
+          <form id="settingsForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Site Name</label><input type="text" class="form-input" id="setSiteName" /></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Description</label><textarea class="form-input" id="setDescription" rows="3"></textarea></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Contact Email</label><input type="email" class="form-input" id="setEmail" /></div>
+            <div><label style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Phone</label><input type="text" class="form-input" id="setPhone" /></div>
+            <button type="submit" class="btn-primary admin-btn-sm" style="justify-content:center;"><i class="fas fa-save"></i> Save Settings</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:5000/api';
+    let token = localStorage.getItem('token');
+    let currentUser = null;
+
+    // ===== AUTH =====
+    if (token) {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('dashboardMain').classList.remove('hidden');
+      loadDashboard();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('loginError');
+      
+      try {
+        const res = await fetch(`${API}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const json = await res.json();
+        if (json.success) {
+          token = json.token;
+          currentUser = json.user;
+          localStorage.setItem('token', token);
+          localStorage.setItem('user', JSON.stringify(json.user));
+          document.getElementById('loginPage').classList.add('hidden');
+          document.getElementById('dashboardMain').classList.remove('hidden');
+          document.getElementById('adminName').textContent = json.user.name;
+          loadDashboard();
+        } else {
+          errEl.textContent = json.message || 'Login failed';
+          errEl.style.display = 'block';
+        }
+      } catch (err) {
+        errEl.textContent = 'Cannot connect to server. Make sure the backend is running.';
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      token = null;
+      document.getElementById('dashboardMain').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+    });
+
+    // ===== NAVIGATION =====
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+        const page = link.dataset.page;
+        document.getElementById(`page-${page}`).classList.add('active');
+        document.getElementById('pageTitle').textContent = link.querySelector('span').textContent;
+      });
+    });
+
+    // ===== DASHBOARD API =====
+    async function apiCall(endpoint, options = {}) {
+      const headers = { ...options.headers };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      if (!(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+      
+      const res = await fetch(`${API}${endpoint}`, { ...options, headers });
+      return res.json();
+    }
+
+    async function loadDashboard() {
+      loadStats();
+      loadMembersList();
+      loadGalleryAdmin();
+      loadMessages();
+      loadTestimoniesAdmin();
+      loadEventsAdmin();
+      loadPrayers();
+      loadDevotions();
+      loadSettings();
+    }
+
+    // ===== STATS =====
+    async function loadStats() {
+      try {
+        const json = await apiCall('/dashboard');
+        if (json.success) {
+          document.getElementById('statMembers').textContent = json.data.stats.members;
+          document.getElementById('statEvents').textContent = json.data.stats.events;
+          document.getElementById('statTestimonies').textContent = json.data.stats.testimonies;
+          document.getElementById('statMessages').textContent = json.data.stats.messages;
+          document.getElementById('statUnread').textContent = json.data.stats.unreadMessages;
+          document.getElementById('statPrayers').textContent = json.data.stats.prayerRequests;
+
+          // Recent messages
+          const msgHtml = json.data.latestMessages.map(m => `
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <div><strong style="color:#fff;">${m.name}</strong><p style="font-size:0.8rem;color:rgba(255,255,255,0.4);">${m.subject || 'No subject'}</p></div>
+              <span class="badge ${m.is_read ? 'badge-info' : 'badge-warning'}">${m.is_read ? 'Read' : 'New'}</span>
+            </div>
+          `).join('') || '<p style="color:rgba(255,255,255,0.3);">No messages yet</p>';
+          document.getElementById('recentMessages').innerHTML = msgHtml;
+
+          // Upcoming events
+          const evHtml = json.data.upcomingEvents.map(e => `
+            <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <strong style="color:#fff;">${e.title}</strong>
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-left:12px;"><i class="far fa-calendar"></i> ${e.event_date}</span>
+            </div>
+          `).join('') || '<p style="color:rgba(255,255,255,0.3);">No upcoming events</p>';
+          document.getElementById('upcomingEvents').innerHTML = evHtml;
+        }
+      } catch (err) { console.error('Stats error:', err); }
+    }
+
+    // ===== MEMBERS =====
+    async function loadMembersList() {
+      try {
+        const json = await apiCall('/members?limit=100');
+        const tbody = document.getElementById('membersBody');
+        if (json.success) {
+          tbody.innerHTML = json.data.map(m => `
+            <tr>
+              <td><img src="${API.replace('/api','')}/uploads/${m.photo}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;" onerror="this.src='../img/logo.png'" /></td>
+              <td><strong style="color:#fff;">${m.name}</strong></td>
+              <td>${m.role}</td>
+              <td>
+                <button class="admin-btn badge-info admin-btn-sm" onclick="openMemberModal(${m.id})"><i class="fas fa-edit"></i></button>
+                <button class="admin-btn badge-danger admin-btn-sm" onclick="deleteMember(${m.id})"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) { document.getElementById('membersBody').innerHTML = '<tr><td colspan="4" style="color:rgba(255,255,255,0.3);">Backend offline — static fallback</td></tr>'; }
+    }
+
+    async function deleteMember(id) {
+      if (!confirm('Delete this member?')) return;
+      try {
+        const json = await apiCall(`/members/${id}`, { method: 'DELETE' });
+        if (json.success) loadMembersList();
+      } catch (err) { alert('Error deleting member'); }
+    }
+
+    function openMemberModal(id) {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('open');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 style="color:#C084FC;font-size:1.2rem;font-weight:600;margin-bottom:20px;">${id ? 'Edit Member' : 'Add Member'}</h3>
+        <form id="memberForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" class="form-input" name="name" placeholder="Full Name" required />
+          <input type="text" class="form-input" name="role" placeholder="Role (e.g. Dad, Mum, Son, Daughter)" required />
+          <textarea class="form-input" name="bio" placeholder="Biography" rows="3"></textarea>
+          <input type="text" class="form-input" name="course" placeholder="Course" />
+          <input type="text" class="form-input" name="favorite_verse" placeholder="Favorite Bible Verse" />
+          <input type="text" class="form-input" name="skills" placeholder="Skills" />
+          <input type="text" class="form-input" name="ministry" placeholder="Ministry" />
+          <input type="text" class="form-input" name="social_whatsapp" placeholder="WhatsApp Number" />
+          <input type="text" class="form-input" name="social_instagram" placeholder="Instagram Handle" />
+          <input type="text" class="form-input" name="social_email" placeholder="Email" />
+          <div><label style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Photo</label><input type="file" class="form-input" name="photo" accept="image/*" style="padding:10px;" /></div>
+          <button type="submit" class="btn-primary admin-btn-sm" style="justify-content:center;"><i class="fas fa-save"></i> Save Member</button>
+        </form>
+      `;
+      document.getElementById('memberForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        try {
+          const json = await apiCall('/members', { method: 'POST', body: fd });
+          if (json.success) { overlay.classList.remove('open'); loadMembersList(); }
+          else alert(json.message || 'Error');
+        } catch (err) { alert('Error saving member'); }
+      });
+    }
+
+    // ===== GALLERY =====
+    async function loadGalleryAdmin() {
+      try {
+        const json = await apiCall('/gallery?limit=100');
+        const grid = document.getElementById('galleryAdminGrid');
+        if (json.success) {
+          grid.innerHTML = json.data.map(g => `
+            <div style="position:relative;border-radius:12px;overflow:hidden;">
+              <img src="${API.replace('/api','')}/uploads/${g.image}" style="width:100%;height:150px;object-fit:cover;" onerror="this.style.display='none'" />
+              <div style="padding:8px;background:rgba(0,0,0,0.5);">
+                <p style="font-size:0.8rem;color:#fff;">${g.title}</p>
+                <button class="admin-btn badge-danger admin-btn-sm" onclick="deleteGalleryImage(${g.id})"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {}
+    }
+
+    function openGalleryModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('open');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 style="color:#C084FC;font-size:1.2rem;font-weight:600;margin-bottom:20px;">Upload Image</h3>
+        <form id="galleryForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" class="form-input" name="title" placeholder="Image Title" required />
+          <textarea class="form-input" name="caption" placeholder="Caption" rows="2"></textarea>
+          <input type="text" class="form-input" name="category" placeholder="Category (e.g. fellowship, worship)" />
+          <input type="file" class="form-input" name="image" accept="image/*" required style="padding:10px;" />
+          <button type="submit" class="btn-primary admin-btn-sm" style="justify-content:center;"><i class="fas fa-upload"></i> Upload</button>
+        </form>
+      `;
+      document.getElementById('galleryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        try {
+          const json = await apiCall('/gallery', { method: 'POST', body: fd });
+          if (json.success) { overlay.classList.remove('open'); loadGalleryAdmin(); }
+        } catch (err) { alert('Error uploading'); }
+      });
+    }
+
+    async function deleteGalleryImage(id) {
+      if (!confirm('Delete this image?')) return;
+      try {
+        const json = await apiCall(`/gallery/${id}`, { method: 'DELETE' });
+        if (json.success) loadGalleryAdmin();
+      } catch (err) { alert('Error deleting'); }
+    }
+
+    // ===== MESSAGES =====
+    async function loadMessages() {
+      try {
+        const json = await apiCall('/contact?limit=50');
+        const tbody = document.getElementById('messagesBody');
+        if (json.success) {
+          tbody.innerHTML = json.data.map(m => `
+            <tr>
+              <td><strong style="color:#fff;">${m.name}</strong></td>
+              <td>${m.email}</td>
+              <td>${m.subject || '-'}</td>
+              <td>${new Date(m.created_at).toLocaleDateString()}</td>
+              <td><span class="badge ${m.is_read ? 'badge-info' : 'badge-warning'}">${m.is_read ? 'Read' : 'New'}</span></td>
+              <td>
+                <button class="admin-btn badge-info admin-btn-sm" onclick="viewMessage(${m.id})"><i class="fas fa-eye"></i></button>
+                <button class="admin-btn badge-danger admin-btn-sm" onclick="deleteMessage(${m.id})"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {}
+    }
+
+    async function viewMessage(id) {
+      try {
+        const json = await apiCall(`/contact/${id}`);
+        if (json.success) {
+          const m = json.data;
+          const overlay = document.getElementById('modalOverlay');
+          overlay.classList.add('open');
+          document.getElementById('modalContent').innerHTML = `
+            <h3 style="color:#C084FC;font-size:1.2rem;font-weight:600;margin-bottom:12px;">Message from ${m.name}</h3>
+            <p style="color:#fff;margin-bottom:4px;"><strong>Email:</strong> ${m.email}</p>
+            <p style="color:#fff;margin-bottom:4px;"><strong>Subject:</strong> ${m.subject || 'No subject'}</p>
+            <p style="color:rgba(255,255,255,0.7);margin-bottom:4px;"><strong>Date:</strong> ${new Date(m.created_at).toLocaleString()}</p>
+            <div style="margin:16px 0;padding:16px;background:rgba(255,255,255,0.04);border-radius:12px;">
+              <p style="color:#fff;line-height:1.7;">${m.message}</p>
+            </div>
+            ${m.reply ? `<div style="margin-top:12px;padding:12px;border-left:3px solid #C084FC;"><p style="color:#C084FC;font-size:0.85rem;">Your reply:</p><p style="color:rgba(255,255,255,0.7);">${m.reply}</p></div>` : ''}
+            <button onclick="document.getElementById('modalOverlay').classList.remove('open')" class="btn-outline admin-btn-sm" style="margin-top:12px;">Close</button>
+          `;
+        }
+      } catch (err) {}
+    }
+
+    async function deleteMessage(id) {
+      if (!confirm('Delete this message?')) return;
+      try { await apiCall(`/contact/${id}`, { method: 'DELETE' }); loadMessages(); } 
+      catch (err) { alert('Error'); }
+    }
+
+    // ===== TESTIMONIES =====
+    async function loadTestimoniesAdmin() {
+      try {
+        const json = await apiCall('/testimonies/all');
+        const tbody = document.getElementById('testimoniesBody');
+        if (json.success) {
+          tbody.innerHTML = json.data.map(t => `
+            <tr>
+              <td><strong style="color:#fff;">${t.name}</strong></td>
+              <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.testimony}</td>
+              <td><span class="badge ${t.is_approved ? 'badge-success' : 'badge-warning'}">${t.is_approved ? 'Approved' : 'Pending'}</span></td>
+              <td>${t.likes}</td>
+              <td>
+                ${!t.is_approved ? `<button class="admin-btn badge-success admin-btn-sm" onclick="approveTestimony(${t.id})"><i class="fas fa-check"></i></button>` : ''}
+                <button class="admin-btn badge-danger admin-btn-sm" onclick="deleteTestimony(${t.id})"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {}
+    }
+
+    async function approveTestimony(id) {
+      try { await apiCall(`/testimonies/${id}/approve`, { method: 'PUT' }); loadTestimoniesAdmin(); } 
+      catch (err) { alert('Error'); }
+    }
+
+    async function deleteTestimony(id) {
+      if (!confirm('Delete this testimony?')) return;
+      try { await apiCall(`/testimonies/${id}`, { method: 'DELETE' }); loadTestimoniesAdmin(); } 
+      catch (err) { alert('Error'); }
+    }
+
+    // ===== EVENTS =====
+    async function loadEventsAdmin() {
+      try {
+        const json = await apiCall('/events/all');
+        const tbody = document.getElementById('eventsBody');
+        if (json.success) {
+          tbody.innerHTML = json.data.map(e => `
+            <tr>
+              <td><strong style="color:#fff;">${e.title}</strong></td>
+              <td>${new Date(e.event_date).toLocaleDateString()}</td>
+              <td>${e.location || '-'}</td>
+              <td>${e.attendees || 0}</td>
+              <td><button class="admin-btn badge-danger admin-btn-sm" onclick="deleteEvent(${e.id})"><i class="fas fa-trash"></i></button></td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {}
+    }
+
+    function openEventModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('open');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 style="color:#C084FC;font-size:1.2rem;font-weight:600;margin-bottom:20px;">Add Event</h3>
+        <form id="eventForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" class="form-input" name="title" placeholder="Event Title" required />
+          <textarea class="form-input" name="description" placeholder="Description" rows="3"></textarea>
+          <input type="date" class="form-input" name="event_date" required />
+          <input type="time" class="form-input" name="event_time" />
+          <input type="text" class="form-input" name="location" placeholder="Location" />
+          <input type="text" class="form-input" name="category" placeholder="Category" />
+          <input type="number" class="form-input" name="max_attendees" placeholder="Max Attendees (0 = unlimited)" />
+          <button type="submit" class="btn-primary admin-btn-sm" style="justify-content:center;"><i class="fas fa-save"></i> Create Event</button>
+        </form>
+      `;
+      document.getElementById('eventForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        try { const json = await apiCall('/events', { method: 'POST', body: fd }); if (json.success) { overlay.classList.remove('open'); loadEventsAdmin(); } } catch (err) { alert('Error'); }
+      });
+    }
+
+    async function deleteEvent(id) {
+      if (!confirm('Delete this event?')) return;
+      try { await apiCall(`/events/${id}`, { method: 'DELETE' }); loadEventsAdmin(); } catch (err) { alert('Error'); }
+    }
+
+    // ===== PRAYERS =====
+    async function loadPrayers() {
+      try {
+        const json = await apiCall('/prayer/all');
+        const tbody = document.getElementById('prayersBody');
+        if (json.success) {
+          tbody.innerHTML = json.data.map(p => `
+            <tr>
+              <td>${p.is_anonymous ? '<em>Anonymous</em>' : `<strong style="color:#fff;">${p.name}</strong>`}</td>
+              <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.request}</td>
+              <td>
+                <span class="badge ${p.is_approved ? (p.is_prayed ? 'badge-success' : 'badge-info') : 'badge-warning'}">
+                  ${p.is_prayed ? 'Prayed' : (p.is_approved ? 'Approved' : 'Pending')}
+                </span>
+              </td>
+              <td>${new Date(p.created_at).toLocaleDateString()}</td>
+              <td>
+                ${!p.is_approved ? `<button class="admin-btn badge-success admin-btn-sm" onclick="approvePrayer(${p.id})"><i class="fas fa-check"></i></button>` : ''}
+                ${!p.is_prayed ? `<button class="admin-btn badge-info admin-btn-sm" onclick="markPrayed(${p.id})"><i class="fas fa-pray"></i></button>` : ''}
+                <button class="admin-btn badge-danger admin-btn-sm" onclick="deletePrayer(${p.id})"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {}
+    }
+
+    async function approvePrayer(id) { try { await apiCall(`/prayer/${id}/approve`, { method: 'PUT' }); loadPrayers(); } catch (err) {} }
+    async function markPrayed(id) { try { await apiCall(`/prayer/${id}/prayed`, { method: 'PUT' }); loadPrayers(); } catch (err) {} }
+    async function deletePrayer(id) { if (!confirm('Delete?')) return; try { await apiCall(`/prayer/${id}`, { method: 'DELETE' }); loadPrayers(); } catch (err) { alert('Error'); } }
+
+    // ===== DEVOTIONS =====
+    async function loadDevotions() {
+      try {
+        const json = await apiCall('/devotions');
+        const el = document.getElementById('devotionsList');
+        if (json.success) {
+          el.innerHTML = json.data.map(d => `
+            <div style="padding:16px;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <h4 style="color:#C084FC;font-weight:600;">${d.title}</h4>
+              ${d.verse ? `<p style="color:#FBBF24;font-style:italic;font-size:0.85rem;">${d.verse}</p>` : ''}
+              <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:4px;">${d.content.substring(0,200)}${d.content.length > 200 ? '...' : ''}</p>
+              <button class="admin-btn badge-danger admin-btn-sm" onclick="deleteDevotion(${d.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          `).join('') || '<p style="color:rgba(255,255,255,0.3);">No devotions yet</p>';
+        }
+      } catch (err) {}
+    }
+
+    function openDevotionModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('open');
+      document.getElementById('modalContent').innerHTML = `
+        <h3 style="color:#C084FC;font-size:1.2rem;font-weight:600;margin-bottom:20px;">Add Devotion</h3>
+        <form id="devotionForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" class="form-input" name="title" placeholder="Devotion Title" required />
+          <input type="text" class="form-input" name="verse" placeholder="Key Verse" />
+          <textarea class="form-input" name="content" placeholder="Devotion Content" rows="6" required></textarea>
+          <input type="text" class="form-input" name="author" placeholder="Author (optional)" />
+          <button type="submit" class="btn-primary admin-btn-sm" style="justify-content:center;"><i class="fas fa-save"></i> Save Devotion</button>
+        </form>
+      `;
+      document.getElementById('devotionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const data = Object.fromEntries(fd);
+        try { const json = await apiCall('/devotions', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) }); if (json.success) { overlay.classList.remove('open'); loadDevotions(); } } catch (err) { alert('Error'); }
+      });
+    }
+
+    async function deleteDevotion(id) {
+      if (!confirm('Delete?')) return;
+      try { await apiCall(`/devotions/${id}`, { method: 'DELETE' }); loadDevotions(); } catch (err) { alert('Error'); }
+    }
+
+    // ===== SETTINGS =====
+    async function loadSettings() {
+      try {
+        const json = await apiCall('/settings');
+        if (json.success && json.data) {
+          document.getElementById('setSiteName').value = json.data.site_name || '';
+          document.getElementById('setDescription').value = json.data.site_description || '';
+          document.getElementById('setEmail').value = json.data.contact_email || '';
+          document.getElementById('setPhone').value = json.data.contact_phone || '';
+        }
+      } catch (err) {}
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        site_name: document.getElementById('setSiteName').value,
+        site_description: document.getElementById('setDescription').value,
+        contact_email: document.getElementById('setEmail').value,
+        contact_phone: document.getElementById('setPhone').value
+      };
+      try {
+        const json = await apiCall('/settings', { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+        if (json.success) alert('Settings saved!');
+      } catch (err) { alert('Error saving settings'); }
+    });
+
+    // Close modal on overlay click
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>

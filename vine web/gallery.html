@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vine Family 🌿 | Gallery</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <nav class="navbar" id="navbar">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand"><img src="logo.png" alt="The Vine Family" />Vine Family</a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="nav-links" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="family.html" class="nav-link">Family</a>
+          <a href="values.html" class="nav-link">Values</a>
+          <a href="activities.html" class="nav-link">Activities</a>
+          <a href="gallery.html" class="nav-link active">Gallery</a>
+          <a href="testimonies.html" class="nav-link">Testimonies</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <section id="gallery" style="padding-top:120px;">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;">Gallery 📸</h2>
+      <div class="section-divider"></div>
+      <p class="page-subtitle">Cherished moments of fellowship, worship, and growth together.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+        <div class="gallery-item"><img src="moments1.png" alt="Fellowship" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>Fellowship Moments</span></div></div>
+        <div class="gallery-item"><img src="moments2.png" alt="Worship" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>Worship Time</span></div></div>
+        <div class="gallery-item"><img src="retreat.png" alt="Retreat" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>Annual Retreat</span></div></div>
+        <div class="gallery-item"><img src="combine.png" alt="Family" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>Family Gathering</span></div></div>
+        <div class="gallery-item"><img src="logo.png" alt="Logo" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>The Vine Family</span></div></div>
+        <div class="gallery-item"><img src="cindy ckl.png" alt="Moments" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>Precious Moments</span></div></div>
+        <div class="gallery-item"><img src="OPOSHE2231.png" alt="CU Event" loading="lazy" onerror="this.style.display='none'" /><div class="gallery-overlay"><span>CU Fellowship</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="padding-bottom:30px;">
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-style:italic;font-size:0.85rem;margin-bottom:10px;">"I am the vine; you are the branches." — John 15:5</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+        <span style="color:#C084FC;font-weight:600;font-size:0.85rem;">#RootedInChrist #FruitfulInLife</span>
+        <span style="color:rgba(255,255,255,0.15);">🌿</span>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.3);font-size:0.8rem;">© 2026 The Vine Family — All Rights Reserved.</p>
+      <p style="text-align:center;color:rgba(255,255,255,0.18);font-size:0.7rem;margin-top:4px;">+254 116 773 009 | silvesteropondo6@gmail.com</p>
+    </div>
+  </footer>
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <div id="lightbox"><span id="lightbox-close">&times;</span><img id="lightbox-img" src="" alt="Preview" /></div>
+  <script src="script.js"></script>
+</body>
+</html>

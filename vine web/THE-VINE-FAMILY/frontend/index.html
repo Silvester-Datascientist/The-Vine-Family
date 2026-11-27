@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vine Family 🌿 | Rooted in Christ</title>
+  <meta name="description" content="The Vine Family - A Christ-centered fellowship within the Christian Union of The Cooperative University of Kenya." />
+  <link rel="icon" type="image/png" href="../img/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .glow-orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; animation: orb-float 12s ease-in-out infinite; }
+    @keyframes orb-float { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-40px) scale(1.2)} }
+    .member-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 24px 16px 20px; text-align: center; transition: all 0.4s; }
+    .member-card:hover { transform: translateY(-8px); border-color: rgba(124,58,237,0.3); box-shadow: 0 16px 48px rgba(124,58,237,0.12); }
+    .member-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; border: 3px solid rgba(124,58,237,0.35); box-shadow: 0 0 24px rgba(124,58,237,0.15); transition: transform 0.4s; }
+    .member-card:hover img { transform: scale(1.1); box-shadow: 0 0 40px rgba(124,58,237,0.3); }
+    .hero-verse { margin: 24px auto 36px; max-width: 620px; background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px 24px; }
+    @media (max-width: 768px) { .member-card img { width: 80px; height: 80px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-icon">🌿</div>
+    <div style="color:#fff;font-size:1.2rem;margin-top:12px;font-weight:300;letter-spacing:2px;">THE VINE FAMILY</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div id="scroll-progress"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+      <a href="#hero" class="navbar-brand"><img src="img/logo.png" alt="The Vine Family" /> Vine Family</a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="nav-links" id="navMenu">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#members" class="nav-link">Members</a>
+          <a href="#values" class="nav-link">Values</a>
+          <a href="#activities" class="nav-link">Activities</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#testimonies" class="nav-link">Testimonies</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <div class="glow-orb" style="width:500px;height:500px;background:rgba(124,58,237,0.08);top:-100px;right:-100px;"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:rgba(5,150,105,0.04);bottom:-80px;left:-80px;animation-delay:4s;"></div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="container" style="max-width:900px;">
+      <img src="img/logo.png" alt="The Vine Family" style="height:110px;width:110px;border-radius:50%;object-fit:cover;margin:0 auto 20px;box-shadow:0 0 50px rgba(124,58,237,0.3);animation:pulse-glow 3s ease-in-out infinite;border:3px solid rgba(124,58,237,0.3);" data-aos="zoom-in" />
+      <style>
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 30px rgba(124,58,237,0.3);transform:scale(1)} 50%{box-shadow:0 0 60px rgba(124,58,237,0.5);transform:scale(1.05)} }
+      </style>
+      <h1 class="page-title" style="font-size:clamp(3rem,8vw,5.5rem);" data-aos="fade-up">THE VINE FAMILY 🌿</h1>
+      <p style="font-size:clamp(1.1rem,2.5vw,1.5rem);color:rgba(255,255,255,0.65);font-weight:300;margin-bottom:8px;letter-spacing:1px;" data-aos="fade-up" data-aos-delay="100">
+        <em>"Rooted in Christ • Growing Together • Bearing Fruit"</em>
+      </p>
+      <div class="hero-verse" data-aos="fade-up" data-aos-delay="150">
+        <p style="font-style:italic;font-size:1.05rem;color:rgba(255,255,255,0.8);">"I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit…"</p>
+        <p style="font-weight:600;color:#C084FC;margin-top:6px;font-size:0.95rem;">— John 15:5 ✨</p>
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" data-aos="fade-up" data-aos-delay="200">
+        <a href="#contact" class="btn-primary"><i class="fas fa-hands-praying"></i> Join Fellowship</a>
+        <a href="#about" class="btn-outline"><i class="fas fa-book-open"></i> Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" style="background:rgba(124,58,237,0.02);">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">About The Vine Family 🌿</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;font-size:1.05rem;" data-aos="fade-up" data-aos-delay="100">A Christ-centered family rooted in love, fellowship, and the Word of God.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;" class="max-lg:grid-cols-1">
+        <div data-aos="fade-right">
+          <div class="glass-card" style="padding:36px;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;">
+              <div style="text-align:center;padding:8px;background:rgba(255,255,255,0.04);border-radius:12px;"><div style="font-size:2rem;">👨</div><div style="font-size:0.8rem;color:#C084FC;">1 Dad</div></div>
+              <div style="text-align:center;padding:8px;background:rgba(255,255,255,0.04);border-radius:12px;"><div style="font-size:2rem;">👩</div><div style="font-size:0.8rem;color:#C084FC;">1 Mum</div></div>
+              <div style="text-align:center;padding:8px;background:rgba(255,255,255,0.04);border-radius:12px;"><div style="font-size:2rem;">👧👧</div><div style="font-size:0.8rem;color:#C084FC;">2 Girls</div></div>
+              <div style="text-align:center;padding:8px;background:rgba(255,255,255,0.04);border-radius:12px;"><div style="font-size:2rem;">👦👦👦👦</div><div style="font-size:0.8rem;color:#C084FC;">4 Sons</div></div>
+            </div>
+            <p style="line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:14px;">The Vine Family is a Christ-centered family within the Christian Union of <strong style="color:#fff;">The Cooperative University of Kenya</strong>. We are a small but purposeful fellowship united by one desire — <strong style="color:#C084FC;">to abide in Christ, the true Vine</strong>.</p>
+            <p style="line-height:1.8;color:rgba(255,255,255,0.7);margin-bottom:14px;">Through prayer, Bible study, fellowship, worship, mentorship, and honest encouragement, we walk this spiritual journey side by side, strengthening one another.</p>
+            <p style="line-height:1.8;font-weight:600;color:#C084FC;font-style:italic;">Our mission: to stay rooted in God's Word and bear lasting fruit 🍇 that reflects Christ in our daily lives.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;">
+              <span style="padding:5px 14px;background:rgba(124,58,237,0.1);border-radius:20px;font-size:0.8rem;color:rgba(255,255,255,0.7);"><i class="fas fa-pray"></i> Prayer</span>
+              <span style="padding:5px 14px;background:rgba(124,58,237,0.1);border-radius:20px;font-size:0.8rem;color:rgba(255,255,255,0.7);"><i class="fas fa-book-bible"></i> Bible Study</span>
+              <span style="padding:5px 14px;background:rgba(124,58,237,0.1);border-radius:20px;font-size:0.8rem;color:rgba(255,255,255,0.7);"><i class="fas fa-handshake"></i> Fellowship</span>
+              <span style="padding:5px 14px;background:rgba(124,58,237,0.1);border-radius:20px;font-size:0.8rem;color:rgba(255,255,255,0.7);"><i class="fas fa-music"></i> Worship</span>
+              <span style="padding:5px 14px;background:rgba(124,58,237,0.1);border-radius:20px;font-size:0.8rem;color:rgba(255,255,255,0.7);"><i class="fas fa-seedling"></i> Mentorship</span>
+            </div>
+          </div>
+        </div>
+        <div data-aos="fade-left">
+          <img src="img/moments1.png" alt="Fellowship" style="width:100%;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.4);" onerror="this.style.display='none'" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+            <div class="glass-card" style="padding:20px;text-align:center;"><div style="font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#C084FC,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">8</div><div style="color:#C084FC;">Family Members</div></div>
+            <div class="glass-card" style="padding:20px;text-align:center;"><div style="font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#C084FC,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">1</div><div style="color:#C084FC;">Spiritual Family</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEMBERS ===== -->
+  <section id="members">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Our Family 👨‍👩‍👧‍👧‍👦‍👦‍👦‍👦</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;font-size:1.05rem;" data-aos="fade-up" data-aos-delay="100">Together we grow, serve, and bear fruit in Christ's love.</p>
+
+      <div id="membersGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUES ===== -->
+  <section id="values" style="background:rgba(124,58,237,0.02);">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Core Values ✨</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;" data-aos="fade-up" data-aos-delay="100">The principles that guide our fellowship and shape our walk with Christ.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;">
+        <div class="value-card" data-aos="flip-up" data-aos-delay="50"><span class="value-icon">✝️</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Faith</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Trusting God completely and walking by faith, not by sight.</p></div>
+        <div class="value-card" data-aos="flip-up" data-aos-delay="100"><span class="value-icon">❤️</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Love</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Loving God and one another as Christ loved us.</p></div>
+        <div class="value-card" data-aos="flip-up" data-aos-delay="150"><span class="value-icon">🤝</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Unity</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Bonded together in one Spirit, one faith, one purpose.</p></div>
+        <div class="value-card" data-aos="flip-up" data-aos-delay="200"><span class="value-icon">🙏</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Prayer</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Seeking God daily through fervent and heartfelt prayer.</p></div>
+        <div class="value-card" data-aos="flip-up" data-aos-delay="250"><span class="value-icon">🌟</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Integrity</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Living a life of honesty, transparency, and moral uprightness.</p></div>
+        <div class="value-card" data-aos="flip-up" data-aos-delay="300"><span class="value-icon">🌱</span><h3 style="font-weight:700;font-size:1.2rem;color:#fff;">Growth</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Continually maturing in faith, character, and service.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACTIVITIES ===== -->
+  <section id="activities">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Our Activities 📅</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;" data-aos="fade-up" data-aos-delay="100">Gathering together to grow, serve, and glorify God in everything we do.</p>
+
+      <div id="activitiesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+        <div class="activity-card" data-aos="fade-up"><div class="activity-icon">📖</div><div><h3 style="font-weight:700;color:#fff;">Weekly Bible Study</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Diving deep into God's Word together, applying truth to our daily lives.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="50"><div class="activity-icon">🙏</div><div><h3 style="font-weight:700;color:#fff;">Prayer Meetings</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Interceding for one another, the university, and the nation.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="100"><div class="activity-icon">🎶</div><div><h3 style="font-weight:700;color:#fff;">Worship Sessions</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Lifting our voices in praise and worship, ushering in God's presence.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="150"><div class="activity-icon">🌍</div><div><h3 style="font-weight:700;color:#fff;">Outreach Programs</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Sharing Christ's love through community outreach and evangelism.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="200"><div class="activity-icon">🌱</div><div><h3 style="font-weight:700;color:#fff;">Mentorship Sessions</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Guiding and encouraging one another in spiritual and academic growth.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="250"><div class="activity-icon">☕</div><div><h3 style="font-weight:700;color:#fff;">Fellowship Hangouts</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Building friendships and sharing joyful moments together.</p></div></div>
+        <div class="activity-card" data-aos="fade-up" data-aos-delay="300" style="grid-column:span 2;" class="max-md:col-span-1"><div class="activity-icon">❤️</div><div><h3 style="font-weight:700;color:#fff;">Community Service</h3><p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Serving the university and local community with compassion and humility.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" style="background:rgba(124,58,237,0.02);">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Gallery 📸</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;" data-aos="fade-up" data-aos-delay="100">Cherished moments of fellowship, worship, and growth together.</p>
+
+      <div id="galleryGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIES ===== -->
+  <section id="testimonies">
+    <div class="container" style="max-width:900px;">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Testimonies 💚</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;" data-aos="fade-up" data-aos-delay="100">Hear from our family members about how God is working in our lives.</p>
+
+      <div id="testimoniesGrid" style="display:grid;gap:20px;">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" style="background:rgba(124,58,237,0.02);">
+    <div class="container">
+      <h2 class="page-title" style="text-align:center;" data-aos="fade-up">Get In Touch 💬</h2>
+      <div class="section-divider" data-aos="fade-up" data-aos-delay="50"></div>
+      <p class="text-center" style="color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 36px;" data-aos="fade-up" data-aos-delay="100">We'd love to hear from you. Reach out and let's grow together in Christ.</p>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px;" class="max-lg:grid-cols-1" data-aos="fade-up">
+        <div class="glass-card" style="padding:32px;">
+          <h3 style="font-weight:700;font-size:1.2rem;color:#C084FC;margin-bottom:20px;"><i class="fas fa-paper-plane"></i> Send a Message</h3>
+          <form id="contactForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" class="max-sm:grid-cols-1">
+              <input type="text" class="form-input" name="name" placeholder="Your Name" required />
+              <input type="email" class="form-input" name="email" placeholder="Your Email" required />
+            </div>
+            <input type="text" class="form-input" name="subject" placeholder="Subject (optional)" />
+            <textarea class="form-input" name="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn-primary" style="justify-content:center;width:100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+
+        <div class="glass-card" style="padding:32px;">
+          <h3 style="font-weight:700;font-size:1.2rem;color:#C084FC;margin-bottom:20px;"><i class="fas fa-info-circle"></i> Contact Info</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.6);"><i class="fas fa-phone" style="color:#C084FC;width:20px;"></i><a href="tel:+254116773009" style="color:inherit;text-decoration:none;">+254 116 773 009</a></div>
+            <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.6);"><i class="fas fa-phone" style="color:#C084FC;width:20px;"></i><a href="tel:+254104519681" style="color:inherit;text-decoration:none;">+254 104 519 681</a></div>
+            <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.6);"><i class="fas fa-envelope" style="color:#C084FC;width:20px;"></i><a href="mailto:silvesteropondo6@gmail.com" style="color:inherit;text-decoration:none;">silvesteropondo6@gmail.com</a></div>
+            <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.6);"><i class="fas fa-map-marker-alt" style="color:#C084FC;width:20px;"></i><span>The Cooperative University of Kenya</span></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+            <a href="https://wa.me/254116773009" target="_blank" class="social-icon" onmouseover="this.style.background='#25D366'" onmouseout="this.style.background='rgba(255,255,255,0.05)'"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com/thevinefamily" target="_blank" class="social-icon" onmouseover="this.style.background='#E1306C'" onmouseout="this.style.background='rgba(255,255,255,0.05)'"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/thevinefamily" target="_blank" class="social-icon" onmouseover="this.style.background='#1DA1F2'" onmouseout="this.style.background='rgba(255,255,255,0.05)'"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:silvesteropondo6@gmail.com" class="social-icon" onmouseover="this.style.background='#EA4335'" onmouseout="this.style.background='rgba(255,255,255,0.05)'"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="padding-bottom:30px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:40px;margin-bottom:32px;" class="max-md:grid-cols-1">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <img src="img/logo.png" alt="The Vine Family" style="height:48px;width:48px;border-radius:50%;object-fit:cover;" />
+            <h3 style="font-family:Georgia,serif;font-size:1.4rem;font-weight:700;color:#C084FC;">The Vine Family 🌿</h3>
+          </div>
+          <p style="color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:12px;">Our heart is to support one another, stay rooted in God's Word, and bear lasting fruit 🍇 that reflects Christ in our daily lives.</p>
+          <p style="color:#FBBF24;font-weight:600;font-style:italic;">#RootedInChrist #FruitfulInLife</p>
+        </div>
+        <div>
+          <h3 style="font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:16px;">Quick Links</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="#hero" style="color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#C084FC'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Home</a></li>
+            <li><a href="#about" style="color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#C084FC'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> About</a></li>
+            <li><a href="#members" style="color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#C084FC'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Members</a></li>
+            <li><a href="#gallery" style="color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#C084FC'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i> Gallery</a></li>
+            <li><a href="admin/index.html" style="color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px;" onmouseover="this.style.color='#C084FC'" onmouseout="this.style.color='rgba(255,255,255,0.4)'"><i class="fas fa-shield-alt"></i> Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);">
+        <p style="color:rgba(255,255,255,0.3);font-style:italic;font-size:0.85rem;margin-bottom:8px;">"I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit." — John 15:5</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
+          <span style="color:rgba(255,255,255,0.15);">🌿</span>
+          <span style="color:#C084FC;font-weight:600;font-size:0.85rem;">ROOTED IN CHRIST 🌿 FRUITFUL IN LIFE ✨</span>
+          <span style="color:rgba(255,255,255,0.15);">🌿</span>
+        </div>
+        <p style="color:rgba(255,255,255,0.25);font-size:0.8rem;">© 2026 The Vine Family — All Rights Reserved.</p>
+        <p style="color:rgba(255,255,255,0.15);font-size:0.7rem;margin-top:4px;">Designed &amp; Developed by Silvester Ochieng Opondo &nbsp;|&nbsp; +254 116 773 009 &nbsp;|&nbsp; silvesteropondo6@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <div id="lightbox"><span id="lightbox-close">&times;</span><img id="lightbox-img" src="" alt="Preview" /></div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80 });
+
+    // Load members from API
+    async function loadMembers() {
+      try {
+        const res = await fetch('http://localhost:5000/api/members');
+        const json = await res.json();
+        const grid = document.getElementById('membersGrid');
+        if (json.success && json.data.length) {
+          grid.innerHTML = json.data.map(m => `
+            <div class="member-card" data-aos="fade-up">
+              <img src="http://localhost:5000/uploads/${m.photo}" alt="${m.name}" onerror="this.src='img/logo.png'" />
+              <h3 style="font-size:1.05rem;font-weight:700;color:#fff;">${m.name}</h3>
+              <span style="display:inline-block;background:rgba(124,58,237,0.15);padding:3px 14px;border-radius:20px;font-size:0.8rem;color:#C084FC;margin:6px 0;">${m.role}</span>
+              <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);font-style:italic;">${m.favorite_verse || 'Walking with Christ'}</p>
+            </div>
+          `).join('');
+        } else {
+          // Fallback static members
+          renderStaticMembers(grid);
+        }
+      } catch (err) {
+        renderStaticMembers(document.getElementById('membersGrid'));
+      }
+    }
+
+    function renderStaticMembers(grid) {
+      const members = [
+        { name: 'Eric Ndungu Mwai', role: 'Dad (Mentor)', img: 'img/dad bg.png', verse: 'Galatians 2:20' },
+        { name: 'Joy Mwikali Kilonzo', role: 'Mum (Mentor)', img: 'img/mum cl.png', verse: 'Proverbs 31:25' },
+        { name: 'Francis Wambua', role: 'Son', img: 'img/frank.png', verse: 'Psalm 23:1' },
+        { name: 'Morris', role: 'Son', img: 'img/moris clr.png', verse: 'Proverbs 3:5' },
+        { name: 'Carol Sanders', role: 'Daughter', img: 'img/carol.png', verse: 'Philippians 4:13' },
+        { name: 'Ian Gathumi Wamai', role: 'Son', img: 'img/ianoo.jpeg', verse: 'Jeremiah 29:11' },
+        { name: 'Cynthia', role: 'Daughter', img: 'img/cindy bg.png', verse: 'Joshua 1:9' },
+        { name: 'Silvester Ochieng Opondo', role: 'Son', img: 'img/silver.jpg', verse: 'We are mirrors' },
+      ];
+      grid.innerHTML = members.map(m => `
+        <div class="member-card" data-aos="fade-up">
+          <img src="${m.img}" alt="${m.name}" onerror="this.style.display='none'" />
+          <h3 style="font-size:1.05rem;font-weight:700;color:#fff;">${m.name}</h3>
+          <span style="display:inline-block;background:rgba(124,58,237,0.15);padding:3px 14px;border-radius:20px;font-size:0.8rem;color:#C084FC;margin:6px 0;">${m.role}</span>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);font-style:italic;">"${m.verse}"</p>
+        </div>
+      `).join('');
+    }
+
+    // Load gallery from API
+    async function loadGallery() {
+      try {
+        const res = await fetch('http://localhost:5000/api/gallery');
+        const json = await res.json();
+        const grid = document.getElementById('galleryGrid');
+        if (json.success && json.data.length) {
+          grid.innerHTML = json.data.map(g => `
+            <div class="gallery-item" data-aos="zoom-in">
+              <img src="http://localhost:5000/uploads/${g.image}" alt="${g.title}" loading="lazy" onerror="this.style.display='none'" />
+              <div class="gallery-overlay"><span>${g.title}</span></div>
+            </div>
+          `).join('');
+        } else {
+          renderStaticGallery(grid);
+        }
+      } catch (err) {
+        renderStaticGallery(document.getElementById('galleryGrid'));
+      }
+    }
+
+    function renderStaticGallery(grid) {
+      const images = [
+        { src: 'img/moments1.png', title: 'Fellowship Moments' },
+        { src: 'img/moments2.png', title: 'Worship Time' },
+        { src: 'img/retreat.png', title: 'Annual Retreat' },
+        { src: 'img/combine.png', title: 'Family Gathering' },
+        { src: 'img/logo.png', title: 'The Vine Family' },
+        { src: 'img/cindy bg.png', title: 'Precious Moments' },
+      ];
+      grid.innerHTML = images.map(img => `
+        <div class="gallery-item" data-aos="zoom-in">
+          <img src="${img.src}" alt="${img.title}" loading="lazy" onerror="this.style.display='none'" />
+          <div class="gallery-overlay"><span>${img.title}</span></div>
+        </div>
+      `).join('');
+    }
+
+    // Load testimonies from API
+    async function loadTestimonies() {
+      try {
+        const res = await fetch('http://localhost:5000/api/testimonies');
+        const json = await res.json();
+        const grid = document.getElementById('testimoniesGrid');
+        if (json.success && json.data.length) {
+          grid.innerHTML = json.data.map(t => `
+            <div class="testimonial-card" data-aos="fade-up">
+              <div class="testimonial-quote">"</div>
+              <p style="font-style:italic;font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,0.75);padding-left:20px;">"${t.testimony}"</p>
+              <p style="margin-top:12px;font-weight:700;color:#C084FC;">— ${t.name}</p>
+            </div>
+          `).join('');
+        } else {
+          renderStaticTestimonies(grid);
+        }
+      } catch (err) {
+        renderStaticTestimonies(document.getElementById('testimoniesGrid'));
+      }
+    }
+
+    function renderStaticTestimonies(grid) {
+      const testimonies = [
+        { name: 'Eric, Dad', text: 'The Vine Family helped me grow spiritually and stay rooted in Christ. The love, accountability, and mentorship I receive here are priceless. I have truly found a family in Christ.' },
+        { name: 'Joy, Mum', text: 'Being part of The Vine Family has been a blessing. The encouragement, prayers, and fellowship keep me going even on tough days. I am grateful to serve as a mum to such amazing souls.' },
+        { name: 'Cynthia, Daughter', text: 'Our CU family is very loving and supportive — it feels like a safe and encouraging space. They have impacted me positively and I am truly grateful to have them.' },
+        { name: 'Francis, Son', text: 'I like the family because the members are really caring, including our parents. They check up on us every time, and that shows love to us. It is truly a family after God\'s heart.' },
+      ];
+      grid.innerHTML = testimonies.map(t => `
+        <div class="testimonial-card" data-aos="fade-up">
+          <div class="testimonial-quote">"</div>
+          <p style="font-style:italic;font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,0.75);padding-left:20px;">"${t.text}" 🌿</p>
+          <p style="margin-top:12px;font-weight:700;color:#C084FC;">— ${t.name}</p>
+        </div>
+      `).join('');
+    }
+
+    loadMembers();
+    loadGallery();
+    loadTestimonies();
+  </script>
+</body>
+</html>
